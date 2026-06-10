@@ -15,9 +15,10 @@
 
 
     let COURSE_URL_TEMPLATE =
-        sessionStorage.getItem(
-            "COURSE_URL_TEMPLATE"
-        );
+    GM_getValue(
+        "COURSE_URL_TEMPLATE",
+        null
+    );
     let RECORD_MODE =
         GM_getValue(
             "RECORD_MODE",
@@ -141,29 +142,31 @@
 
     clearBtn.innerText = "清空课程";
 
-    clearBtn.onclick = () => {
+   clearBtn.onclick = () => {
 
-        if (
-            !confirm(
-                "确定清空所有课程吗？"
-            )
-        ) {
-            return;
-        }
+    if (
+        !confirm(
+            "确定清空所有课程吗？"
+        )
+    ) {
+        return;
+    }
 
-        COURSE_LIST = [];
+    COURSE_LIST = [];
 
-        GM_setValue(
-            "COURSE_LIST",
-            "[]"
-        );
+    GM_setValue(
+        "COURSE_LIST",
+        "[]"
+    );
 
-        alert("课程已清空");
+    GM_setValue(
+        "COURSE_URL_TEMPLATE",
+        null
+    );
 
-        console.log(
-            "课程列表已清空"
-        );
-    };
+    alert("课程已清空");
+
+};
 
     // =====================
     // 按钮样式
@@ -275,17 +278,17 @@
         );
 
         COURSE_URL_TEMPLATE =
-            url.toString();
+    url.toString();
 
-        sessionStorage.setItem(
-            "COURSE_URL_TEMPLATE",
-            COURSE_URL_TEMPLATE
-        );
+GM_setValue(
+    "COURSE_URL_TEMPLATE",
+    COURSE_URL_TEMPLATE
+);
 
-        console.log(
-            "保存模板:",
-            COURSE_URL_TEMPLATE
-        );
+console.log(
+    "保存模板:",
+    COURSE_URL_TEMPLATE
+);
     }
     let currentIndex = -1;
     let courseEndDone = false;
